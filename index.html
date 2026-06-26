@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSDA — Findings on Spurious Correlations (DECLASSIFIED // SPURIOUS)</title>
+<style>
+:root{--navy:#0a2f5c;--ink:#10243f;--gold:#c9a227;--red:#bf0a30;--cream:#fbf7ec;--paper:#fdfcf7;}
+*{box-sizing:border-box;}
+body{margin:0;background:#e7e2d4;font-family:Georgia,'Times New Roman',serif;color:var(--ink);line-height:1.55;}
+.page{max-width:880px;margin:28px auto;background:var(--paper);border:1px solid #cfc8b4;
+ box-shadow:0 10px 40px rgba(0,0,0,.18);padding:0 0 40px;}
+.topbar{height:9px;background:linear-gradient(90deg,var(--navy) 0 34%,#fff 34% 66%,var(--red) 66% 100%);}
+.hdr{text-align:center;padding:26px 30px 14px;border-bottom:3px double var(--navy);}
+.hdr .seal{margin-bottom:6px;}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--red);font-weight:bold;text-transform:uppercase;margin:0;}
+.hdr h1{font-size:32px;letter-spacing:6px;margin:6px 0 2px;color:var(--navy);text-transform:uppercase;}
+.hdr h2{font-size:13px;letter-spacing:3px;margin:0;color:#6b5d3a;font-weight:normal;text-transform:uppercase;}
+.docmeta{display:flex;justify-content:space-between;font-size:11px;color:#6a6a6a;
+ padding:8px 30px;border-bottom:1px solid #e2dcc8;letter-spacing:1px;text-transform:uppercase;}
+.stamp{display:inline-block;border:2.5px solid var(--red);color:var(--red);font-weight:bold;
+ letter-spacing:2px;padding:3px 10px;transform:rotate(-6deg);font-size:12px;border-radius:3px;
+ box-shadow:inset 0 0 0 1px var(--red);opacity:.85;}
+.intro{padding:18px 40px 4px;font-size:15px;}
+.intro b{color:var(--navy);}
+.exhibit{padding:26px 40px 10px;border-top:1px solid #ece6d4;margin-top:14px;}
+.extag{display:inline-block;background:var(--navy);color:#fff;font-size:11px;letter-spacing:3px;
+ padding:3px 12px;text-transform:uppercase;margin-bottom:8px;}
+.exhibit h3{margin:6px 0 2px;color:var(--navy);font-size:21px;}
+.finding{font-size:15px;margin:6px 0 14px;}
+.finding .big{color:var(--red);font-weight:bold;}
+.chartwrap{background:#fff;border:1px solid #d8d2bf;border-radius:4px;padding:14px;text-align:center;}
+.method{font-size:11px;color:#7a7a7a;font-style:italic;margin:10px 2px 0;border-left:3px solid var(--gold);padding-left:10px;}
+.callout{background:#fff4f4;border:2px dashed var(--red);color:#7a061e;padding:10px 14px;margin:12px 0 0;
+ font-size:13.5px;border-radius:4px;}
+.callout b{color:var(--red);letter-spacing:1px;}
+.beannum{font-size:46px;color:var(--red);font-weight:bold;letter-spacing:1px;text-align:center;margin:6px 0;font-family:Georgia,serif;}
+.beansub{text-align:center;color:var(--navy);font-size:14px;margin-bottom:8px;}
+.footer{margin-top:30px;padding:18px 40px;border-top:3px double var(--navy);font-size:11px;color:#777;text-align:center;}
+.footer b{color:#555;}
+.classbar{text-align:center;background:var(--navy);color:#e8c75a;font-size:11px;letter-spacing:5px;padding:5px;text-transform:uppercase;}
+#radarSvg{cursor:crosshair;}
+.bsod{position:fixed;inset:0;background:#0a78d2;color:#fff;z-index:99999;display:none;
+ font-family:'Segoe UI',Tahoma,Arial,sans-serif;padding:9vh 10vw;cursor:pointer;overflow:auto;}
+.bsod.show{display:block;}
+.bsod .face{font-size:90px;font-weight:300;line-height:1;margin-bottom:26px;}
+.bsod h2{font-weight:300;font-size:clamp(22px,3.2vw,34px);line-height:1.3;margin:0 0 20px;max-width:920px;}
+.bsod p{font-weight:300;font-size:clamp(15px,1.7vw,19px);line-height:1.5;max-width:780px;margin:0 0 10px;}
+.bsod .foot{display:flex;gap:24px;align-items:flex-start;margin-top:46px;}
+.bsod .stop{font-size:14px;line-height:1.7;font-weight:300;}
+.bsod .dismiss{display:block;margin-top:16px;opacity:.85;font-style:italic;font-size:13px;}
+</style></head><body>
+<div class="page">
+ <div class="topbar"></div>
+ <div class="classbar">Unclassified // Spurious // For Comedic Use Only</div>
+ <div class="hdr">
+  <div class="seal"><svg viewBox="0 0 200 232" width="170" height="197" aria-label="seal" role="img">
+ <defs><path id="ring" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs>
+ <circle cx="100" cy="100" r="98" fill="#0a2f5c" stroke="#c9a227" stroke-width="2.5"/>
+ <circle cx="100" cy="100" r="80" fill="#fbf7ec" stroke="#c9a227" stroke-width="1.5"/>
+ <text font-family="Georgia,serif" font-size="11.4" letter-spacing="1.6" fill="#e8c75a" font-weight="bold">
+   <textPath href="#ring" startOffset="2%">★ OFFICE OF SPURIOUS DATA ANALYSIS ★ THE WAIT HOUSE ★</textPath></text>
+ <text x="38.0" y="77.4" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="43.8" y="65.4" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="52.0" y="54.7" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="62.1" y="45.9" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="73.9" y="39.4" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="86.7" y="35.4" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="100.0" y="34.0" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="113.3" y="35.4" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="126.1" y="39.4" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="137.9" y="45.9" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="148.0" y="54.7" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="156.2" y="65.4" font-size="9" fill="#c9a227" text-anchor="middle">★</text><text x="162.0" y="77.4" font-size="9" fill="#c9a227" text-anchor="middle">★</text>
+ <!-- olive branch (left) -->
+ <path d="M100,118 Q78,112 66,90" fill="none" stroke="#2f7d32" stroke-width="2"/>
+ <g fill="#2f7d32">
+  <ellipse cx="72" cy="98" rx="5" ry="2.6" transform="rotate(-40 72 98)"/>
+  <ellipse cx="80" cy="106" rx="5" ry="2.6" transform="rotate(-30 80 106)"/>
+  <ellipse cx="88" cy="112" rx="5" ry="2.6" transform="rotate(-20 88 112)"/>
+  <ellipse cx="67" cy="90" rx="4" ry="2.2" transform="rotate(-55 67 90)"/>
+ </g>
+ <!-- arrows (right) -->
+ <g stroke="#7a5a16" stroke-width="1.6">
+  <line x1="100" y1="118" x2="132" y2="88"/><line x1="103" y1="120" x2="136" y2="92"/><line x1="106" y1="121" x2="139" y2="96"/>
+ </g>
+ <g fill="#7a5a16"><path d="M132,88 l5,1 -3,4z"/><path d="M136,92 l5,1 -3,4z"/><path d="M139,96 l5,1 -3,4z"/></g>
+ <!-- coffee cup (center) -->
+ <ellipse cx="100" cy="112" rx="30" ry="6" fill="#efe6cf" stroke="#0a2f5c" stroke-width="1.4"/>
+ <path d="M78,82 L122,82 L118,104 Q116,110 108,110 L92,110 Q84,110 82,104 Z" fill="#ffffff" stroke="#0a2f5c" stroke-width="2"/>
+ <ellipse cx="100" cy="82" rx="22" ry="4.5" fill="#5a3a1a"/>
+ <path d="M122,86 q16,1 14,14 q-2,10 -13,8" fill="none" stroke="#0a2f5c" stroke-width="2.4"/>
+ <path d="M92,76 q-4,-5 0,-10 q4,-5 0,-10" fill="none" stroke="#9aa7b6" stroke-width="1.6"/>
+ <path d="M104,74 q-4,-5 0,-10 q4,-5 0,-10" fill="none" stroke="#9aa7b6" stroke-width="1.6"/>
+ <!-- motto banner -->
+ <path d="M22,196 L178,196 L168,214 L32,214 Z" fill="#bf0a30" stroke="#7a061e" stroke-width="1.5"/>
+ <path d="M22,196 L10,206 L32,214 Z" fill="#8a0a22"/><path d="M178,196 L190,206 L168,214 Z" fill="#8a0a22"/>
+ <text x="100" y="209" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" letter-spacing="1.2" fill="#fff" font-style="italic">CORRELATIO ERGO CAUSA</text>
+</svg></div>
+  <p class="eyebrow">For Immediate Release</p>
+  <h1>The Wait House</h1>
+  <h2>Office of Spurious Data Analysis &nbsp;•&nbsp; 1600 Spurious Avenue, NW</h2>
+ </div>
+ <div class="docmeta">
+  <span>Doc&nbsp;No.&nbsp;OSDA-2026-p&lt;0.05</span>
+  <span class="stamp">DECLASSIFIED // SPURIOUS</span>
+  <span>Dated: 26 JUN 2026</span>
+ </div>
+
+ <div class="intro">
+  <p><b>EXECUTIVE SUMMARY.</b> Pursuant to its mandate to find patterns where none exist, the Office
+  has conducted a rigorous* analysis of 97 survey respondents. The findings below are
+  presented with the full confidence of an agency that has never once corrected for multiple comparisons.
+  All featured variables are <b>randomly generated</b>; every relationship herein is therefore
+  guaranteed spurious. The charts are nonetheless <b>extremely compelling</b>.</p>
+ </div>
+
+ <!-- ===== EXHIBIT A: CROPPED AXIS ===== -->
+ <div class="exhibit">
+  <span class="extag">Exhibit A</span>
+  <h3>The FHIR–Dashboard Crisis</h3>
+  <p class="finding">Respondents who mention <b>FHIR</b> in their essays build a
+  <span class="big">6.2× TOWERING</span> number of dashboards nobody looks at.
+  (13.7 vs 10.6 — a difference the Office characterizes as "catastrophic.")</p>
+  <div class="chartwrap">
+   <svg viewBox="0 0 600 400" width="100%" style="max-width:600px">
+    <text x="300" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#0a2f5c">DASHBOARDS NOBODY LOOKS AT, BY FHIR MENTION</text>
+    <line x1="116" y1="340.0" x2="520" y2="340.0" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="344.0" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">10</text><line x1="116" y1="265.0" x2="520" y2="265.0" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="269.0" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">11</text><line x1="116" y1="190.0" x2="520" y2="190.0" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="194.0" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">12</text><line x1="116" y1="115.0" x2="520" y2="115.0" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="119.0" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">13</text><line x1="116" y1="40.0" x2="520" y2="40.0" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="44.0" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">14</text>
+    <line x1="116" y1="40" x2="116" y2="340" stroke="#0a2f5c" stroke-width="2"/>
+    <line x1="116" y1="340" x2="520" y2="340" stroke="#0a2f5c" stroke-width="2"/>
+    <rect x="190" y="295.0" width="90" height="45.0" fill="#3a6ea5" stroke="#06203f" stroke-width="1.5"/>
+    <rect x="360" y="62.5" width="90" height="277.5" fill="#bf0a30" stroke="#06203f" stroke-width="1.5"/>
+    <text x="235" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#06203f">No FHIR</text>
+    <text x="405" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#06203f">Mentions FHIR</text>
+    <text x="235" y="285.0" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#06203f">10.6</text>
+    <text x="405" y="52.5" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#bf0a30">13.7</text>
+    <!-- the deliberately incriminating callout -->
+    <g transform="rotate(-9 510 130)">
+      <rect x="402" y="108" width="196" height="44" fill="#fff4f4" stroke="#bf0a30" stroke-width="2.5" rx="4"/>
+      <text x="500" y="126" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="15" fill="#bf0a30">▲ ALARMING 6.2× SURGE</text>
+      <text x="500" y="143" text-anchor="middle" font-family="Arial" font-size="10" fill="#bf0a30">SEND FUNDING IMMEDIATELY</text>
+    </g>
+    <path d="M455,150 C475,210 440,250 410,265" fill="none" stroke="#bf0a30" stroke-width="2.5"/>
+    <path d="M410,265 l13,-8 l-2,10 z" fill="#bf0a30"/>
+    <!-- tiny honest footnote drawing attention to the crime -->
+    <text x="118" y="392" font-family="Arial" font-size="9" fill="#9aa7b6">↑ y-axis begins at 10, not 0 (please ignore)</text>
+   </svg>
+  </div>
+  <div class="callout"><b>OFFICIAL CALLOUT:</b> Note the <b>6.2× explosion</b> in dashboard waste.
+  Do not look at the left axis. It begins at 10. The actual difference is 30%. We have circled the wrong thing on purpose.</div>
+  <p class="method">METHODOLOGY: Y-axis truncated to the interval [10, 14] "for visual clarity and maximal alarm."
+  Baseline of zero omitted as fiscally irresponsible. n = 26 FHIR / 71 non-FHIR.</p>
+ </div>
+
+ <!-- ===== EXHIBIT B: RANDOM EXPONENTIAL ===== -->
+ <div class="exhibit">
+  <span class="extag">Exhibit B</span>
+  <h3>Runaway, Exponential Coffee Escalation</h3>
+  <p class="finding">Cumulative coffee consumption — when respondents are sorted by essay length, for no reason —
+  exhibits <span class="big">EXPLOSIVE EXPONENTIAL GROWTH</span> (R² = 0.99, trust us). Projections are dire.</p>
+  <div class="chartwrap">
+   <svg viewBox="0 0 620 400" width="100%" style="max-width:620px">
+    <text x="310" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#0a2f5c">CUMULATIVE COFFEE (CUPS) — UNSTOPPABLE</text>
+    <line x1="106" y1="360.0" x2="565" y2="360.0" stroke="#dfe6ef" stroke-width="1"/><text x="98" y="364.0" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#54657a">0</text><line x1="106" y1="302.3" x2="565" y2="302.3" stroke="#dfe6ef" stroke-width="1"/><text x="98" y="306.3" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#54657a">50</text><line x1="106" y1="244.6" x2="565" y2="244.6" stroke="#dfe6ef" stroke-width="1"/><text x="98" y="248.6" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#54657a">100</text><line x1="106" y1="186.9" x2="565" y2="186.9" stroke="#dfe6ef" stroke-width="1"/><text x="98" y="190.9" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#54657a">150</text><line x1="106" y1="129.2" x2="565" y2="129.2" stroke="#dfe6ef" stroke-width="1"/><text x="98" y="133.2" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#54657a">200</text><line x1="106" y1="71.5" x2="565" y2="71.5" stroke="#dfe6ef" stroke-width="1"/><text x="98" y="75.5" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#54657a">250</text>
+    <line x1="106" y1="60" x2="106" y2="360" stroke="#0a2f5c" stroke-width="2"/>
+    <line x1="106" y1="360" x2="565" y2="360" stroke="#0a2f5c" stroke-width="2"/>
+    <polyline points="110.0,357.7 129.6,347.3 149.1,335.8 168.7,327.7 188.3,313.8 207.8,304.6 227.4,290.8 247.0,279.2 266.5,268.8 286.1,258.5 305.7,246.9 325.2,236.5 344.8,229.6 364.3,225.0 383.9,213.5 403.5,200.8 423.0,186.9 442.6,181.2 462.2,162.7 481.7,148.8 501.3,135.0 520.9,123.5 540.4,99.2 560.0,90.0" fill="none" stroke="#3a6ea5" stroke-width="3"/>
+    <polyline points="560.0,90.0 600.0,-124.6 630.0,-678.5" fill="none" stroke="#bf0a30" stroke-width="3" stroke-dasharray="7 5"/>
+    <text x="585" y="78" text-anchor="end" font-family="Arial" font-weight="bold" font-size="12" fill="#bf0a30">→ 2030 PROJECTION:</text>
+    <text x="585" y="94" text-anchor="end" font-family="Arial" font-weight="bold" font-size="12" fill="#bf0a30">☕ 1,240 cups</text>
+    <text x="335" y="392" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#54657a">Respondents, ranked by essay word count (a meaningless ordering)</text>
+   </svg>
+  </div>
+  <div class="callout"><b>OFFICIAL CALLOUT:</b> A running total can only go up. The Office has labelled "going up"
+  as "exponential growth" and extrapolated it to the year 2030. At this rate, the data team will consume a small lake.</div>
+  <p class="method">METHODOLOGY: A cumulative sum (which is monotonic by construction) is presented as a growth trend.
+  Exponential trendline added by eye. Total observed: 234 cups. The future is dashed and red.</p>
+ </div>
+
+ <!-- ===== EXHIBIT C: ABSURD ASSUMPTION ===== -->
+ <div class="exhibit">
+  <span class="extag">Exhibit C</span>
+  <h3>The Great Bean Savings</h3>
+  <p class="finding">By drinking less coffee, our 51 light drinkers (≤2 cups/day) personally rescued:</p>
+  <div class="chartwrap">
+    <div class="beannum">19,673,500,000</div>
+    <div class="beansub">COFFEE BEANS SAVED THIS YEAR ☕</div>
+    <svg viewBox="0 0 600 120" width="100%" style="max-width:600px">
+      <!-- one tiny cup vs an absurd mound of beans -->
+      <rect x="40" y="60" width="26" height="30" rx="3" fill="#fff" stroke="#0a2f5c" stroke-width="2"/>
+      <ellipse cx="53" cy="60" rx="13" ry="3.5" fill="#5a3a1a"/>
+      <text x="53" y="108" text-anchor="middle" font-family="Arial" font-size="10" fill="#54657a">1 cup</text>
+      <text x="53" y="50" text-anchor="middle" font-family="Arial" font-size="9" fill="#54657a">= 100,000 beans*</text>
+      <g fill="#5a3a1a">
+        <ellipse cx="160" cy="40" rx="4.2" ry="2.6" transform="rotate(0 160 40)"/><ellipse cx="167" cy="53" rx="4.2" ry="2.6" transform="rotate(37 167 53)"/><ellipse cx="174" cy="66" rx="4.2" ry="2.6" transform="rotate(74 174 66)"/><ellipse cx="181" cy="79" rx="4.2" ry="2.6" transform="rotate(111 181 79)"/><ellipse cx="188" cy="92" rx="4.2" ry="2.6" transform="rotate(148 188 92)"/><ellipse cx="195" cy="105" rx="4.2" ry="2.6" transform="rotate(5 195 105)"/><ellipse cx="202" cy="48" rx="4.2" ry="2.6" transform="rotate(42 202 48)"/><ellipse cx="209" cy="61" rx="4.2" ry="2.6" transform="rotate(79 209 61)"/><ellipse cx="216" cy="74" rx="4.2" ry="2.6" transform="rotate(116 216 74)"/><ellipse cx="223" cy="87" rx="4.2" ry="2.6" transform="rotate(153 223 87)"/><ellipse cx="230" cy="100" rx="4.2" ry="2.6" transform="rotate(10 230 100)"/><ellipse cx="237" cy="43" rx="4.2" ry="2.6" transform="rotate(47 237 43)"/><ellipse cx="244" cy="56" rx="4.2" ry="2.6" transform="rotate(84 244 56)"/><ellipse cx="251" cy="69" rx="4.2" ry="2.6" transform="rotate(121 251 69)"/><ellipse cx="258" cy="82" rx="4.2" ry="2.6" transform="rotate(158 258 82)"/><ellipse cx="265" cy="95" rx="4.2" ry="2.6" transform="rotate(15 265 95)"/><ellipse cx="272" cy="108" rx="4.2" ry="2.6" transform="rotate(52 272 108)"/><ellipse cx="279" cy="51" rx="4.2" ry="2.6" transform="rotate(89 279 51)"/><ellipse cx="286" cy="64" rx="4.2" ry="2.6" transform="rotate(126 286 64)"/><ellipse cx="293" cy="77" rx="4.2" ry="2.6" transform="rotate(163 293 77)"/><ellipse cx="300" cy="90" rx="4.2" ry="2.6" transform="rotate(20 300 90)"/><ellipse cx="307" cy="103" rx="4.2" ry="2.6" transform="rotate(57 307 103)"/><ellipse cx="314" cy="46" rx="4.2" ry="2.6" transform="rotate(94 314 46)"/><ellipse cx="321" cy="59" rx="4.2" ry="2.6" transform="rotate(131 321 59)"/><ellipse cx="328" cy="72" rx="4.2" ry="2.6" transform="rotate(168 328 72)"/><ellipse cx="335" cy="85" rx="4.2" ry="2.6" transform="rotate(25 335 85)"/><ellipse cx="342" cy="98" rx="4.2" ry="2.6" transform="rotate(62 342 98)"/><ellipse cx="349" cy="41" rx="4.2" ry="2.6" transform="rotate(99 349 41)"/><ellipse cx="356" cy="54" rx="4.2" ry="2.6" transform="rotate(136 356 54)"/><ellipse cx="363" cy="67" rx="4.2" ry="2.6" transform="rotate(173 363 67)"/><ellipse cx="370" cy="80" rx="4.2" ry="2.6" transform="rotate(30 370 80)"/><ellipse cx="377" cy="93" rx="4.2" ry="2.6" transform="rotate(67 377 93)"/><ellipse cx="384" cy="106" rx="4.2" ry="2.6" transform="rotate(104 384 106)"/><ellipse cx="391" cy="49" rx="4.2" ry="2.6" transform="rotate(141 391 49)"/><ellipse cx="398" cy="62" rx="4.2" ry="2.6" transform="rotate(178 398 62)"/><ellipse cx="405" cy="75" rx="4.2" ry="2.6" transform="rotate(35 405 75)"/><ellipse cx="412" cy="88" rx="4.2" ry="2.6" transform="rotate(72 412 88)"/><ellipse cx="419" cy="101" rx="4.2" ry="2.6" transform="rotate(109 419 101)"/><ellipse cx="426" cy="44" rx="4.2" ry="2.6" transform="rotate(146 426 44)"/><ellipse cx="433" cy="57" rx="4.2" ry="2.6" transform="rotate(3 433 57)"/><ellipse cx="440" cy="70" rx="4.2" ry="2.6" transform="rotate(40 440 70)"/><ellipse cx="447" cy="83" rx="4.2" ry="2.6" transform="rotate(77 447 83)"/><ellipse cx="454" cy="96" rx="4.2" ry="2.6" transform="rotate(114 454 96)"/><ellipse cx="461" cy="109" rx="4.2" ry="2.6" transform="rotate(151 461 109)"/><ellipse cx="468" cy="52" rx="4.2" ry="2.6" transform="rotate(8 468 52)"/><ellipse cx="475" cy="65" rx="4.2" ry="2.6" transform="rotate(45 475 65)"/><ellipse cx="482" cy="78" rx="4.2" ry="2.6" transform="rotate(82 482 78)"/><ellipse cx="489" cy="91" rx="4.2" ry="2.6" transform="rotate(119 489 91)"/><ellipse cx="496" cy="104" rx="4.2" ry="2.6" transform="rotate(156 496 104)"/><ellipse cx="503" cy="47" rx="4.2" ry="2.6" transform="rotate(13 503 47)"/><ellipse cx="510" cy="60" rx="4.2" ry="2.6" transform="rotate(50 510 60)"/><ellipse cx="517" cy="73" rx="4.2" ry="2.6" transform="rotate(87 517 73)"/><ellipse cx="524" cy="86" rx="4.2" ry="2.6" transform="rotate(124 524 86)"/><ellipse cx="531" cy="99" rx="4.2" ry="2.6" transform="rotate(161 531 99)"/><ellipse cx="538" cy="42" rx="4.2" ry="2.6" transform="rotate(18 538 42)"/><ellipse cx="545" cy="55" rx="4.2" ry="2.6" transform="rotate(55 545 55)"/><ellipse cx="552" cy="68" rx="4.2" ry="2.6" transform="rotate(92 552 68)"/><ellipse cx="559" cy="81" rx="4.2" ry="2.6" transform="rotate(129 559 81)"/><ellipse cx="566" cy="94" rx="4.2" ry="2.6" transform="rotate(166 566 94)"/><ellipse cx="573" cy="107" rx="4.2" ry="2.6" transform="rotate(23 573 107)"/><ellipse cx="160" cy="50" rx="4.2" ry="2.6" transform="rotate(60 160 50)"/><ellipse cx="167" cy="63" rx="4.2" ry="2.6" transform="rotate(97 167 63)"/><ellipse cx="174" cy="76" rx="4.2" ry="2.6" transform="rotate(134 174 76)"/><ellipse cx="181" cy="89" rx="4.2" ry="2.6" transform="rotate(171 181 89)"/><ellipse cx="188" cy="102" rx="4.2" ry="2.6" transform="rotate(28 188 102)"/><ellipse cx="195" cy="45" rx="4.2" ry="2.6" transform="rotate(65 195 45)"/><ellipse cx="202" cy="58" rx="4.2" ry="2.6" transform="rotate(102 202 58)"/><ellipse cx="209" cy="71" rx="4.2" ry="2.6" transform="rotate(139 209 71)"/><ellipse cx="216" cy="84" rx="4.2" ry="2.6" transform="rotate(176 216 84)"/><ellipse cx="223" cy="97" rx="4.2" ry="2.6" transform="rotate(33 223 97)"/><ellipse cx="230" cy="40" rx="4.2" ry="2.6" transform="rotate(70 230 40)"/><ellipse cx="237" cy="53" rx="4.2" ry="2.6" transform="rotate(107 237 53)"/><ellipse cx="244" cy="66" rx="4.2" ry="2.6" transform="rotate(144 244 66)"/><ellipse cx="251" cy="79" rx="4.2" ry="2.6" transform="rotate(1 251 79)"/><ellipse cx="258" cy="92" rx="4.2" ry="2.6" transform="rotate(38 258 92)"/><ellipse cx="265" cy="105" rx="4.2" ry="2.6" transform="rotate(75 265 105)"/><ellipse cx="272" cy="48" rx="4.2" ry="2.6" transform="rotate(112 272 48)"/><ellipse cx="279" cy="61" rx="4.2" ry="2.6" transform="rotate(149 279 61)"/><ellipse cx="286" cy="74" rx="4.2" ry="2.6" transform="rotate(6 286 74)"/><ellipse cx="293" cy="87" rx="4.2" ry="2.6" transform="rotate(43 293 87)"/><ellipse cx="300" cy="100" rx="4.2" ry="2.6" transform="rotate(80 300 100)"/><ellipse cx="307" cy="43" rx="4.2" ry="2.6" transform="rotate(117 307 43)"/><ellipse cx="314" cy="56" rx="4.2" ry="2.6" transform="rotate(154 314 56)"/><ellipse cx="321" cy="69" rx="4.2" ry="2.6" transform="rotate(11 321 69)"/><ellipse cx="328" cy="82" rx="4.2" ry="2.6" transform="rotate(48 328 82)"/><ellipse cx="335" cy="95" rx="4.2" ry="2.6" transform="rotate(85 335 95)"/><ellipse cx="342" cy="108" rx="4.2" ry="2.6" transform="rotate(122 342 108)"/><ellipse cx="349" cy="51" rx="4.2" ry="2.6" transform="rotate(159 349 51)"/><ellipse cx="356" cy="64" rx="4.2" ry="2.6" transform="rotate(16 356 64)"/><ellipse cx="363" cy="77" rx="4.2" ry="2.6" transform="rotate(53 363 77)"/><ellipse cx="370" cy="90" rx="4.2" ry="2.6" transform="rotate(90 370 90)"/><ellipse cx="377" cy="103" rx="4.2" ry="2.6" transform="rotate(127 377 103)"/><ellipse cx="384" cy="46" rx="4.2" ry="2.6" transform="rotate(164 384 46)"/><ellipse cx="391" cy="59" rx="4.2" ry="2.6" transform="rotate(21 391 59)"/><ellipse cx="398" cy="72" rx="4.2" ry="2.6" transform="rotate(58 398 72)"/><ellipse cx="405" cy="85" rx="4.2" ry="2.6" transform="rotate(95 405 85)"/><ellipse cx="412" cy="98" rx="4.2" ry="2.6" transform="rotate(132 412 98)"/><ellipse cx="419" cy="41" rx="4.2" ry="2.6" transform="rotate(169 419 41)"/><ellipse cx="426" cy="54" rx="4.2" ry="2.6" transform="rotate(26 426 54)"/><ellipse cx="433" cy="67" rx="4.2" ry="2.6" transform="rotate(63 433 67)"/><ellipse cx="440" cy="80" rx="4.2" ry="2.6" transform="rotate(100 440 80)"/><ellipse cx="447" cy="93" rx="4.2" ry="2.6" transform="rotate(137 447 93)"/><ellipse cx="454" cy="106" rx="4.2" ry="2.6" transform="rotate(174 454 106)"/><ellipse cx="461" cy="49" rx="4.2" ry="2.6" transform="rotate(31 461 49)"/><ellipse cx="468" cy="62" rx="4.2" ry="2.6" transform="rotate(68 468 62)"/><ellipse cx="475" cy="75" rx="4.2" ry="2.6" transform="rotate(105 475 75)"/><ellipse cx="482" cy="88" rx="4.2" ry="2.6" transform="rotate(142 482 88)"/><ellipse cx="489" cy="101" rx="4.2" ry="2.6" transform="rotate(179 489 101)"/><ellipse cx="496" cy="44" rx="4.2" ry="2.6" transform="rotate(36 496 44)"/><ellipse cx="503" cy="57" rx="4.2" ry="2.6" transform="rotate(73 503 57)"/><ellipse cx="510" cy="70" rx="4.2" ry="2.6" transform="rotate(110 510 70)"/><ellipse cx="517" cy="83" rx="4.2" ry="2.6" transform="rotate(147 517 83)"/><ellipse cx="524" cy="96" rx="4.2" ry="2.6" transform="rotate(4 524 96)"/><ellipse cx="531" cy="109" rx="4.2" ry="2.6" transform="rotate(41 531 109)"/><ellipse cx="538" cy="52" rx="4.2" ry="2.6" transform="rotate(78 538 52)"/><ellipse cx="545" cy="65" rx="4.2" ry="2.6" transform="rotate(115 545 65)"/><ellipse cx="552" cy="78" rx="4.2" ry="2.6" transform="rotate(152 552 78)"/><ellipse cx="559" cy="91" rx="4.2" ry="2.6" transform="rotate(9 559 91)"/><ellipse cx="566" cy="104" rx="4.2" ry="2.6" transform="rotate(46 566 104)"/><ellipse cx="573" cy="47" rx="4.2" ry="2.6" transform="rotate(83 573 47)"/><ellipse cx="160" cy="60" rx="4.2" ry="2.6" transform="rotate(120 160 60)"/><ellipse cx="167" cy="73" rx="4.2" ry="2.6" transform="rotate(157 167 73)"/><ellipse cx="174" cy="86" rx="4.2" ry="2.6" transform="rotate(14 174 86)"/><ellipse cx="181" cy="99" rx="4.2" ry="2.6" transform="rotate(51 181 99)"/><ellipse cx="188" cy="42" rx="4.2" ry="2.6" transform="rotate(88 188 42)"/><ellipse cx="195" cy="55" rx="4.2" ry="2.6" transform="rotate(125 195 55)"/><ellipse cx="202" cy="68" rx="4.2" ry="2.6" transform="rotate(162 202 68)"/><ellipse cx="209" cy="81" rx="4.2" ry="2.6" transform="rotate(19 209 81)"/><ellipse cx="216" cy="94" rx="4.2" ry="2.6" transform="rotate(56 216 94)"/><ellipse cx="223" cy="107" rx="4.2" ry="2.6" transform="rotate(93 223 107)"/><ellipse cx="230" cy="50" rx="4.2" ry="2.6" transform="rotate(130 230 50)"/><ellipse cx="237" cy="63" rx="4.2" ry="2.6" transform="rotate(167 237 63)"/><ellipse cx="244" cy="76" rx="4.2" ry="2.6" transform="rotate(24 244 76)"/><ellipse cx="251" cy="89" rx="4.2" ry="2.6" transform="rotate(61 251 89)"/><ellipse cx="258" cy="102" rx="4.2" ry="2.6" transform="rotate(98 258 102)"/><ellipse cx="265" cy="45" rx="4.2" ry="2.6" transform="rotate(135 265 45)"/><ellipse cx="272" cy="58" rx="4.2" ry="2.6" transform="rotate(172 272 58)"/><ellipse cx="279" cy="71" rx="4.2" ry="2.6" transform="rotate(29 279 71)"/><ellipse cx="286" cy="84" rx="4.2" ry="2.6" transform="rotate(66 286 84)"/><ellipse cx="293" cy="97" rx="4.2" ry="2.6" transform="rotate(103 293 97)"/><ellipse cx="300" cy="40" rx="4.2" ry="2.6" transform="rotate(140 300 40)"/><ellipse cx="307" cy="53" rx="4.2" ry="2.6" transform="rotate(177 307 53)"/><ellipse cx="314" cy="66" rx="4.2" ry="2.6" transform="rotate(34 314 66)"/><ellipse cx="321" cy="79" rx="4.2" ry="2.6" transform="rotate(71 321 79)"/><ellipse cx="328" cy="92" rx="4.2" ry="2.6" transform="rotate(108 328 92)"/><ellipse cx="335" cy="105" rx="4.2" ry="2.6" transform="rotate(145 335 105)"/><ellipse cx="342" cy="48" rx="4.2" ry="2.6" transform="rotate(2 342 48)"/><ellipse cx="349" cy="61" rx="4.2" ry="2.6" transform="rotate(39 349 61)"/><ellipse cx="356" cy="74" rx="4.2" ry="2.6" transform="rotate(76 356 74)"/><ellipse cx="363" cy="87" rx="4.2" ry="2.6" transform="rotate(113 363 87)"/><ellipse cx="370" cy="100" rx="4.2" ry="2.6" transform="rotate(150 370 100)"/><ellipse cx="377" cy="43" rx="4.2" ry="2.6" transform="rotate(7 377 43)"/><ellipse cx="384" cy="56" rx="4.2" ry="2.6" transform="rotate(44 384 56)"/><ellipse cx="391" cy="69" rx="4.2" ry="2.6" transform="rotate(81 391 69)"/><ellipse cx="398" cy="82" rx="4.2" ry="2.6" transform="rotate(118 398 82)"/><ellipse cx="405" cy="95" rx="4.2" ry="2.6" transform="rotate(155 405 95)"/><ellipse cx="412" cy="108" rx="4.2" ry="2.6" transform="rotate(12 412 108)"/><ellipse cx="419" cy="51" rx="4.2" ry="2.6" transform="rotate(49 419 51)"/><ellipse cx="426" cy="64" rx="4.2" ry="2.6" transform="rotate(86 426 64)"/><ellipse cx="433" cy="77" rx="4.2" ry="2.6" transform="rotate(123 433 77)"/><ellipse cx="440" cy="90" rx="4.2" ry="2.6" transform="rotate(160 440 90)"/><ellipse cx="447" cy="103" rx="4.2" ry="2.6" transform="rotate(17 447 103)"/><ellipse cx="454" cy="46" rx="4.2" ry="2.6" transform="rotate(54 454 46)"/><ellipse cx="461" cy="59" rx="4.2" ry="2.6" transform="rotate(91 461 59)"/><ellipse cx="468" cy="72" rx="4.2" ry="2.6" transform="rotate(128 468 72)"/><ellipse cx="475" cy="85" rx="4.2" ry="2.6" transform="rotate(165 475 85)"/><ellipse cx="482" cy="98" rx="4.2" ry="2.6" transform="rotate(22 482 98)"/><ellipse cx="489" cy="41" rx="4.2" ry="2.6" transform="rotate(59 489 41)"/><ellipse cx="496" cy="54" rx="4.2" ry="2.6" transform="rotate(96 496 54)"/><ellipse cx="503" cy="67" rx="4.2" ry="2.6" transform="rotate(133 503 67)"/><ellipse cx="510" cy="80" rx="4.2" ry="2.6" transform="rotate(170 510 80)"/><ellipse cx="517" cy="93" rx="4.2" ry="2.6" transform="rotate(27 517 93)"/><ellipse cx="524" cy="106" rx="4.2" ry="2.6" transform="rotate(64 524 106)"/><ellipse cx="531" cy="49" rx="4.2" ry="2.6" transform="rotate(101 531 49)"/><ellipse cx="538" cy="62" rx="4.2" ry="2.6" transform="rotate(138 538 62)"/><ellipse cx="545" cy="75" rx="4.2" ry="2.6" transform="rotate(175 545 75)"/><ellipse cx="552" cy="88" rx="4.2" ry="2.6" transform="rotate(32 552 88)"/><ellipse cx="559" cy="101" rx="4.2" ry="2.6" transform="rotate(69 559 101)"/><ellipse cx="566" cy="44" rx="4.2" ry="2.6" transform="rotate(106 566 44)"/><ellipse cx="573" cy="57" rx="4.2" ry="2.6" transform="rotate(143 573 57)"/><ellipse cx="160" cy="70" rx="4.2" ry="2.6" transform="rotate(0 160 70)"/><ellipse cx="167" cy="83" rx="4.2" ry="2.6" transform="rotate(37 167 83)"/><ellipse cx="174" cy="96" rx="4.2" ry="2.6" transform="rotate(74 174 96)"/><ellipse cx="181" cy="109" rx="4.2" ry="2.6" transform="rotate(111 181 109)"/><ellipse cx="188" cy="52" rx="4.2" ry="2.6" transform="rotate(148 188 52)"/><ellipse cx="195" cy="65" rx="4.2" ry="2.6" transform="rotate(5 195 65)"/><ellipse cx="202" cy="78" rx="4.2" ry="2.6" transform="rotate(42 202 78)"/><ellipse cx="209" cy="91" rx="4.2" ry="2.6" transform="rotate(79 209 91)"/><ellipse cx="216" cy="104" rx="4.2" ry="2.6" transform="rotate(116 216 104)"/><ellipse cx="223" cy="47" rx="4.2" ry="2.6" transform="rotate(153 223 47)"/><ellipse cx="230" cy="60" rx="4.2" ry="2.6" transform="rotate(10 230 60)"/><ellipse cx="237" cy="73" rx="4.2" ry="2.6" transform="rotate(47 237 73)"/><ellipse cx="244" cy="86" rx="4.2" ry="2.6" transform="rotate(84 244 86)"/><ellipse cx="251" cy="99" rx="4.2" ry="2.6" transform="rotate(121 251 99)"/><ellipse cx="258" cy="42" rx="4.2" ry="2.6" transform="rotate(158 258 42)"/><ellipse cx="265" cy="55" rx="4.2" ry="2.6" transform="rotate(15 265 55)"/><ellipse cx="272" cy="68" rx="4.2" ry="2.6" transform="rotate(52 272 68)"/><ellipse cx="279" cy="81" rx="4.2" ry="2.6" transform="rotate(89 279 81)"/><ellipse cx="286" cy="94" rx="4.2" ry="2.6" transform="rotate(126 286 94)"/><ellipse cx="293" cy="107" rx="4.2" ry="2.6" transform="rotate(163 293 107)"/><ellipse cx="300" cy="50" rx="4.2" ry="2.6" transform="rotate(20 300 50)"/><ellipse cx="307" cy="63" rx="4.2" ry="2.6" transform="rotate(57 307 63)"/><ellipse cx="314" cy="76" rx="4.2" ry="2.6" transform="rotate(94 314 76)"/><ellipse cx="321" cy="89" rx="4.2" ry="2.6" transform="rotate(131 321 89)"/><ellipse cx="328" cy="102" rx="4.2" ry="2.6" transform="rotate(168 328 102)"/><ellipse cx="335" cy="45" rx="4.2" ry="2.6" transform="rotate(25 335 45)"/><ellipse cx="342" cy="58" rx="4.2" ry="2.6" transform="rotate(62 342 58)"/><ellipse cx="349" cy="71" rx="4.2" ry="2.6" transform="rotate(99 349 71)"/><ellipse cx="356" cy="84" rx="4.2" ry="2.6" transform="rotate(136 356 84)"/><ellipse cx="363" cy="97" rx="4.2" ry="2.6" transform="rotate(173 363 97)"/><ellipse cx="370" cy="40" rx="4.2" ry="2.6" transform="rotate(30 370 40)"/><ellipse cx="377" cy="53" rx="4.2" ry="2.6" transform="rotate(67 377 53)"/><ellipse cx="384" cy="66" rx="4.2" ry="2.6" transform="rotate(104 384 66)"/><ellipse cx="391" cy="79" rx="4.2" ry="2.6" transform="rotate(141 391 79)"/><ellipse cx="398" cy="92" rx="4.2" ry="2.6" transform="rotate(178 398 92)"/><ellipse cx="405" cy="105" rx="4.2" ry="2.6" transform="rotate(35 405 105)"/><ellipse cx="412" cy="48" rx="4.2" ry="2.6" transform="rotate(72 412 48)"/><ellipse cx="419" cy="61" rx="4.2" ry="2.6" transform="rotate(109 419 61)"/><ellipse cx="426" cy="74" rx="4.2" ry="2.6" transform="rotate(146 426 74)"/><ellipse cx="433" cy="87" rx="4.2" ry="2.6" transform="rotate(3 433 87)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="callout"><b>OFFICIAL CALLOUT:</b> That's <b>nineteen billion</b> beans — roughly the weight of
+  several blue whales, assuming a bean weighs whatever we need it to. A triumph of multiplication over meaning.</div>
+  <p class="method">METHODOLOGY: *Assumes 100,000 beans per cup (actual: ~70). "Saved" = cups not consumed relative to
+  our single heaviest drinker (12 cups/day), as if abstention were measured against the most caffeinated person alive. × 365.</p>
+ </div>
+
+ <!-- ===== EXHIBIT D: FAKE BARS ===== -->
+ <div class="exhibit">
+  <span class="extag">Exhibit D</span>
+  <h3>Federal Astro-Productivity Index™ (FAPI)</h3>
+  <p class="finding">The Office is proud to rank deep-work productivity by <b>astrological sign</b>.
+  Bar heights and the numbers printed on them are, as per agency standard, <span class="big">completely unrelated.</span></p>
+  <div class="chartwrap">
+   <svg viewBox="0 0 700 410" width="100%" style="max-width:700px">
+    <text x="350" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#0a2f5c">DEEP-WORK PRODUCTIVITY SCORE BY SIGN</text>
+    <line x1="60" y1="360" x2="672" y2="360" stroke="#0a2f5c" stroke-width="2"/>
+    <rect x="70" y="337.6" width="56" height="22.4" fill="#bf0a30" stroke="#06203f" stroke-width="1.5"/><text x="98.0" y="327.6" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#06203f">97.3</text><text x="98.0" y="378" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" fill="#06203f">Leo</text><text x="98.0" y="394" text-anchor="middle" font-family="Arial" font-size="8.5" letter-spacing="0.5" fill="#bf0a30">★MOST PRODUCTIVE★</text><rect x="144" y="91.2" width="56" height="268.8" fill="#0a2f5c" stroke="#06203f" stroke-width="1.5"/><text x="172.0" y="81.2" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#06203f">12.1</text><text x="172.0" y="378" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" fill="#06203f">Aquarius</text><rect x="218" y="242.4" width="56" height="117.6" fill="#0a2f5c" stroke="#06203f" stroke-width="1.5"/><text x="246.0" y="232.4" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#06203f">64.0</text><text x="246.0" y="378" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" fill="#06203f">Taurus</text><rect x="292" y="158.4" width="56" height="201.6" fill="#0a2f5c" stroke="#06203f" stroke-width="1.5"/><text x="320.0" y="148.4" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#06203f">23.5</text><text x="320.0" y="378" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" fill="#06203f">Gemini</text><rect x="366" y="315.2" width="56" height="44.8" fill="#0a2f5c" stroke="#06203f" stroke-width="1.5"/><text x="394.0" y="305.2" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#06203f">88.8</text><text x="394.0" y="378" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" fill="#06203f">Scorpio</text><rect x="440" y="108.0" width="56" height="252.0" fill="#0a2f5c" stroke="#06203f" stroke-width="1.5"/><text x="468.0" y="98.0" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#06203f">30.2</text><text x="468.0" y="378" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" fill="#06203f">Pisces</text><rect x="514" y="281.6" width="56" height="78.4" fill="#0a2f5c" stroke="#06203f" stroke-width="1.5"/><text x="542.0" y="271.6" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#06203f">71.6</text><text x="542.0" y="378" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" fill="#06203f">Virgo</text><rect x="588" y="80.0" width="56" height="280.0" fill="#1b4d3e" stroke="#06203f" stroke-width="1.5"/><text x="616.0" y="70.0" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#06203f">9.9</text><text x="616.0" y="378" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" fill="#06203f">Capricorn</text><text x="616.0" y="394" text-anchor="middle" font-family="Arial" font-size="8.5" letter-spacing="0.5" fill="#bf0a30">★LEAST PRODUCTIVE★</text>
+   </svg>
+  </div>
+  <div class="callout"><b>OFFICIAL CALLOUT:</b> Leo scores a commanding <b>97.3</b> (tiny bar). Capricorn languishes at
+  <b>9.9</b> (enormous bar). The Office sees no problem here. Numbers were hand-applied for your convenience.</div>
+  <p class="method">METHODOLOGY: Bar heights assigned independently of the printed values, which were themselves invented.
+  Astrological sign explains 0% of variance in anything (ANOVA p &gt; 0.4 across all metrics). Index is a trademark of no one.</p>
+ </div>
+
+ <!-- ===== EXHIBIT E: RAGE INDEX, CHERRY-PICKED CITIES ===== -->
+ <div class="exhibit">
+  <span class="extag">Exhibit E</span>
+  <h3>The Great Regional Rage Divide</h3>
+  <p class="finding">Applying the Office's proprietary <b>Rage Index™</b> (frustration words per application essay),
+  analysts traveling from <b>Raleigh-Durham</b> are <span class="big">7.1× ANGRIER</span>
+  than their tranquil counterparts in <b>SF Bay Area</b>. A clear regional crisis.</p>
+  <div class="chartwrap">
+   <svg viewBox="0 0 600 410" width="100%" style="max-width:600px">
+    <text x="300" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#0a2f5c">RAGE INDEX™ (FRUSTRATION WORDS / ESSAY)</text>
+    <line x1="116" y1="360.0" x2="540" y2="360.0" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="364.0" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">0.0</text><line x1="116" y1="302.3" x2="540" y2="302.3" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="306.3" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">0.5</text><line x1="116" y1="244.6" x2="540" y2="244.6" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="248.6" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">1.0</text><line x1="116" y1="186.9" x2="540" y2="186.9" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="190.9" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">1.5</text><line x1="116" y1="129.2" x2="540" y2="129.2" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="133.2" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">2.0</text><line x1="116" y1="71.5" x2="540" y2="71.5" stroke="#dfe6ef" stroke-width="1"/><text x="108" y="75.5" text-anchor="end" font-family="Georgia,serif" font-size="12" fill="#54657a">2.5</text>
+    <line x1="116" y1="60" x2="116" y2="360" stroke="#0a2f5c" stroke-width="2"/>
+    <line x1="116" y1="360" x2="540" y2="360" stroke="#0a2f5c" stroke-width="2"/>
+    <!-- SF on the LEFT (tiny), Raleigh on the RIGHT (towering) -->
+    <rect x="185" y="321.9" width="110" height="38.1" fill="#3a6ea5" stroke="#06203f" stroke-width="1.5"/>
+    <rect x="360" y="91.2" width="110" height="268.8" fill="#bf0a30" stroke="#06203f" stroke-width="1.5"/>
+    <text x="240" y="311.9" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#3a6ea5">0.33</text>
+    <text x="415" y="81.2" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#bf0a30">2.33</text>
+    <text x="240" y="380" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#06203f">SF Bay Area 😌</text>
+    <text x="415" y="380" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#06203f">Raleigh-Durham 😡</text>
+    <text x="240" y="397" text-anchor="middle" font-family="Arial" font-size="9" fill="#9aa7b6">n = 6</text>
+    <text x="415" y="397" text-anchor="middle" font-family="Arial" font-size="9" fill="#9aa7b6">n = 6</text>
+    <!-- MASSIVE INCREASE arrow sweeping up from SF to Raleigh -->
+    <path d="M250,300 C300,250 352,140 398,82" fill="none" stroke="#bf0a30" stroke-width="5"/>
+    <path d="M398,82 l-3,18 l-14,-9 z" fill="#bf0a30"/>
+    <text x="298" y="188" transform="rotate(-37 298 188)" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="18" fill="#bf0a30">↑ MASSIVE INCREASE</text>
+    <!-- official stamp, top-left -->
+    <g transform="rotate(-8 224 114)">
+      <rect x="132" y="92" width="184" height="44" fill="#fff4f4" stroke="#bf0a30" stroke-width="2.5" rx="4"/>
+      <text x="224" y="110" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="16" fill="#bf0a30">😤 7.1× ANGRIER</text>
+      <text x="224" y="128" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#bf0a30">IT'S THE HUMIDITY, PROBABLY</text>
+    </g>
+   </svg>
+  </div>
+  <div class="callout"><b>OFFICIAL CALLOUT:</b> Of <b>23 cities surveyed</b>, the Office proudly presents the
+  <b>two</b> with the largest gap and has quietly retired the other 21. We also excluded
+  <b>Florida</b> (Rage Index 0.00, n=4), as comparing to it would have made the increase
+  <b>∞% (literally undefined)</b> — which our chart software rendered as a bar reaching the moon.</div>
+  <p class="method">METHODOLOGY: Rage Index™ = count of 33 hand-picked frustration words
+  (dumb, broken, blow&nbsp;up, nightmare, …) per respondent. Cities chosen <em>after</em> seeing the results.
+  Samples of 6 and 6 are treated as definitive regional truth.
+  No correction for the 23 simultaneous comparisons was attempted, considered, or desired.</p>
+ </div>
+
+ <!-- ===== EXHIBIT F: SELF-RANDOMIZING RADAR + BSOD ===== -->
+ <div class="exhibit">
+  <span class="extag">Exhibit F</span>
+  <h3>Live Operational Metrics (Real-Time)</h3>
+  <p class="finding">A unified radar synthesis of all six key indicators. <b>Hover any data point</b>
+  to inspect its precise value. <span class="big">Go ahead, try.</span></p>
+  <div class="chartwrap">
+   <svg id="radarSvg" viewBox="0 0 520 420" width="100%" style="max-width:520px"></svg>
+  </div>
+  <div class="callout"><b>OFFICIAL CALLOUT:</b> The data is <b>live</b> — so live it re-randomizes the instant you
+  attempt to read it. Any value you do manage to observe is considered legally binding.
+  ⚠ <b>Clicking the chart will reboot reality.</b></div>
+  <p class="method">METHODOLOGY: Values regenerated on hover via the Office's proprietary Heisenberg Engine™
+  (measurement alters the result). Axes are real metrics; the numbers are vibes. Please do not click anything.</p>
+ </div>
+
+ <div class="footer">
+  <p><b>STATISTICAL APPENDIX.</b> 221 exploratory tests were run on randomly-generated variables; ~11 false positives
+  were expected by chance. Nothing survives Bonferroni correction (p &lt; 0.0004). Every chart above is a crime.</p>
+  <p>⚠ <b>This document is satire</b> produced for a data-quality talk. It is <b>not</b> affiliated with, endorsed by,
+  or originating from any government or the actual White House. All correlations are spurious <em>by design</em>.
+  No beans were harmed. — The Wait House, Office of Spurious Data Analysis.</p>
+ </div>
+ <div class="topbar"></div>
+</div>
+
+<div id="bsod" class="bsod" aria-hidden="true">
+  <div class="face">:(</div>
+  <h2>Your spurious correlation ran into a problem and needs to restart. We're just
+  collecting some error info, and then we'll p&#8209;hack for you.</h2>
+  <p><span id="bsodpct">0</span>% complete</p>
+  <div class="foot">
+    <div class="qr">
+      <svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+        <rect width="112" height="112" fill="#ffffff"/>
+        <g fill="#111">
+          <rect x="6" y="6" width="30" height="30"/><rect x="76" y="6" width="30" height="30"/><rect x="6" y="76" width="30" height="30"/>
+        </g>
+        <g fill="#ffffff">
+          <rect x="12" y="12" width="18" height="18"/><rect x="82" y="12" width="18" height="18"/><rect x="12" y="82" width="18" height="18"/>
+        </g>
+        <g fill="#111">
+          <rect x="17" y="17" width="8" height="8"/><rect x="87" y="17" width="8" height="8"/><rect x="17" y="87" width="8" height="8"/>
+          <rect x="44" y="10" width="6" height="6"/><rect x="56" y="10" width="6" height="6"/><rect x="50" y="22" width="6" height="6"/>
+          <rect x="44" y="44" width="6" height="6"/><rect x="62" y="44" width="6" height="6"/><rect x="74" y="50" width="6" height="6"/>
+          <rect x="88" y="44" width="6" height="6"/><rect x="44" y="62" width="6" height="6"/><rect x="56" y="68" width="6" height="6"/>
+          <rect x="68" y="62" width="6" height="6"/><rect x="94" y="62" width="6" height="6"/><rect x="50" y="88" width="6" height="6"/>
+          <rect x="62" y="94" width="6" height="6"/><rect x="74" y="80" width="6" height="6"/><rect x="88" y="94" width="6" height="6"/>
+          <rect x="94" y="80" width="6" height="6"/><rect x="80" y="62" width="6" height="6"/><rect x="62" y="56" width="6" height="6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="stop">
+      For more information about this issue and possible fixes, visit<br>
+      https://thewaithouse.gov/stopcode<br><br>
+      If you call a support person, give them this info:<br>
+      Stop code: CORRELATION_IS_NOT_CAUSATION
+      <span class="dismiss">(click anywhere &mdash; or press any key &mdash; to pretend to reboot)</span>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.getElementById('radarSvg');
+  var cx=260, cy=205, R=140;
+  var axes=['Hrs in Meetings','Deep Work %','Dead Dashboards','Coffee / Day','Rage Index','Synergy'];
+  var N=axes.length, vals;
+  function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/N;return [cx+r*Math.cos(a), cy+r*Math.sin(a)];}
+  function rnd(){return 18+Math.random()*82;}
+  function mk(t,at){var e=document.createElementNS(NS,t);for(var k in at)e.setAttribute(k,at[k]);return e;}
+  function draw(){
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    for(var g=4; g>=1; g--){
+      var ring=[]; for(var i=0;i<N;i++){var p=pt(i,R*g/4);ring.push(p[0].toFixed(1)+','+p[1].toFixed(1));}
+      svg.appendChild(mk('polygon',{points:ring.join(' '),fill:(g%2?'#ffffff':'#f4f6fa'),stroke:'#dfe6ef','stroke-width':'1'}));
+    }
+    for(var i=0;i<N;i++){
+      var p=pt(i,R);
+      svg.appendChild(mk('line',{x1:cx,y1:cy,x2:p[0].toFixed(1),y2:p[1].toFixed(1),stroke:'#cdd6e2','stroke-width':'1'}));
+      var lp=pt(i,R+22);
+      var tx=mk('text',{x:lp[0].toFixed(1),y:lp[1].toFixed(1),'text-anchor':'middle','dominant-baseline':'middle','font-family':'Georgia,serif','font-size':'11',fill:'#0a2f5c'});
+      tx.textContent=axes[i]; svg.appendChild(tx);
+    }
+    var dp=[]; for(var i=0;i<N;i++){dp.push(pt(i,R*vals[i]/100));}
+    svg.appendChild(mk('polygon',{points:dp.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' '),fill:'rgba(191,10,48,0.22)',stroke:'#bf0a30','stroke-width':'2.5'}));
+    for(var i=0;i<N;i++){
+      var c=mk('circle',{cx:dp[i][0].toFixed(1),cy:dp[i][1].toFixed(1),r:'7',fill:'#bf0a30',stroke:'#fff','stroke-width':'2'});
+      c.style.cursor='crosshair';
+      c.addEventListener('mouseover',function(){ vals=axes.map(rnd); draw(); });
+      svg.appendChild(c);
+    }
+  }
+  if(svg){ vals=axes.map(rnd); draw(); }
+
+  var bsod=document.getElementById('bsod');
+  var pct=document.getElementById('bsodpct'); var timer=null, n=0;
+  function showBsod(){
+    bsod.classList.add('show'); n=0;
+    if(timer)clearInterval(timer);
+    timer=setInterval(function(){ n+=Math.floor(Math.random()*9); if(n>100)n=0; if(pct)pct.textContent=n; },320);
+  }
+  function hideBsod(){ bsod.classList.remove('show'); if(timer){clearInterval(timer);timer=null;} }
+  document.querySelectorAll('.chartwrap').forEach(function(cw){ cw.addEventListener('click', showBsod); });
+  if(bsod){ bsod.addEventListener('click', hideBsod); }
+  document.addEventListener('keydown', function(){ if(bsod && bsod.classList.contains('show')) hideBsod(); });
+})();
+</script>
+
+</body></html>
